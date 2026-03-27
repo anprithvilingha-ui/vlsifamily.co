@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VLSI FAMILY</title>
+    <link rel="icon" herf="C:\Users\HP\Pictures\prithvi edit\vlsi icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure School Website</title>
+<style>
+body { font-family: Arial; margin:0; background:#0f172a; color:#e5e7eb; }
+.container { text-align:center; padding:40px; }
+input, button { padding:10px; margin:8px; border:none; border-radius:6px; }
+input { width:220px; }
+button { background:#22c55e; color:white; cursor:pointer; }
+button.secondary { background:#3b82f6; }
+button.danger { background:#ef4444; }
+.card { background:#111827; padding:15px; margin:15px; border-radius:14px; display:inline-block; width:230px; box-shadow:0 10px 20px rgba(0,0,0,0.4); }
+img { width:100%; border-radius:10px; }
+.nav { background:#020617; padding:15px; text-align:center; position:sticky; top:0; }
+.nav button { margin:5px; }
+.hidden { display:none; }
+.section { margin-top:20px; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="container">
+<h1>🔒 Secure Login</h1>
+<input type="password" id="password" placeholder="Enter Password">
+<br>
+<button onclick="checkPassword()">Login</button>
+<center>
+<li><img src="C:\Users\HP\Pictures\prithvi edit\Happy group portrait in vibrant colors (1).png" alt=""></li>
+<style>
+    li{
+        height: 900px;
+        width: 600px;
+    }
+</style>
+<li><img src="C:\Users\HP\Pictures\prithvi edit\Cheerful classroom community in action.png" alt=""></li>
+<style>
+    li{
+        height: 900px;
+        width: 600px;
+    }
+</style>
+<h2>“One child, one teacher, one book, and one pen can change the world.”</h2>
+<li><img src="C:\Users\HP\Pictures\prithvi edit\male.png" alt=""></li>
+<style>
+    li{
+        height: 900px;
+        width: 600px;
+    }
+</style>
+<h2>"A true friend is someone who walks in when the rest of the world walks out.
+    Good friends are like stars—you don’t always see them, but you know they’re always there.”</h2><br><br>
+    <audio controls autoplay> 
+        <source src="C:\Users\HP\Pictures\prithvi edit\Don Omar - Danza Kuduro (Audio) ft. Lucenzo.mp3" 
+    </audio>
+</center>
+
+<p id="error" style="color:#ef4444;"></p>
+</div>
+
+<!-- NAVIGATION -->
+<div id="nav" class="nav hidden">
+<button onclick="showPage('teachers')">👨‍🏫 Teachers</button>
+<button onclick="showPage('students')">🎓 Students</button>
+<button class="danger" onclick="logout()">Logout</button>
+</div>
+
+<!-- TEACHERS PAGE -->
+<div id="teachers" class="container hidden">
+<h1>👨‍🏫 Teachers Portal</h1>
+
+<div class="section">
+<h2>Add New Teacher</h2>
+<input type="text" id="tName" placeholder="Name">
+<input type="text" id="tDetail" placeholder="Subject / Details">
+<input type="text" id="tPhoto" placeholder="Photo URL">
+<br>
+<button onclick="addTeacher()">Add Teacher</button>
+</div>
+
+<div id="teacherList">
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Dr...........</h3>
+<p>VLSI Expert</p>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Ms...........</h3>
+<p>Digital Electronics</p>
+</div>
+</div>
+</div>
+
+<!-- STUDENTS PAGE -->
+<div id="students" class="container hidden">
+<h1>🎓 Students Portal</h1>
+
+<div class="section">
+<h2>Add New Student</h2>
+<input type="text" id="sName" placeholder="Name">
+<input type="text" id="sDetail" placeholder="Course / Details">
+<input type="text" id="sPhoto" placeholder="Photo URL">
+<br>
+<button class="secondary" onclick="addStudent()">Add Student</button>
+</div>
+
+<div id="studentList">
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>.........</h3>
+<p>Final Year VLSI</p>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>.......</h3>
+<p>Final Year VLSI</p>
+</div>
+</div>
+</div>
+
+<script>
+function checkPassword(){
+let pass = document.getElementById("password").value;
+if(pass === "kitvlsifamily401"){
+ document.getElementById("loginPage").style.display="none";
+ document.getElementById("nav").classList.remove("hidden");
+ showPage('teachers');
+}else{
+ document.getElementById("error").innerText="Wrong Password!";
+}
+}
+
+function showPage(page){
+document.getElementById("teachers").classList.add("hidden");
+document.getElementById("students").classList.add("hidden");
+document.getElementById(page).classList.remove("hidden");
+}
+
+function logout(){
+location.reload();
+}
+
+// Add Teacher
+function addTeacher(){
+let name = document.getElementById("tName").value;
+let detail = document.getElementById("tDetail").value;
+let photo = document.getElementById("tPhoto").value;
+
+if(name === "" || detail === "" || photo === ""){
+ alert("Fill all teacher details");
+ return;
+}
+
+let card = `<div class="card">
+<img src="${photo}">
+<h3>${name}</h3>
+<p>${detail}</p>
+</div>`;
+
+document.getElementById("teacherList").innerHTML += card;
+
+clearTeacher();
+}
+
+function clearTeacher(){
+document.getElementById("tName").value="";
+document.getElementById("tDetail").value="";
+document.getElementById("tPhoto").value="";
+}
+
+// Add Student
+function addStudent(){
+let name = document.getElementById("sName").value;
+let detail = document.getElementById("sDetail").value;
+let photo = document.getElementById("sPhoto").value;
+
+if(name === "" || detail === "" || photo === ""){
+ alert("Fill all student details");
+ return;
+}
+
+let card = `<div class="card">
+<img src="${photo}">
+<h3>${name}</h3>
+<p>${detail}</p>
+</div>`;
+
+document.getElementById("studentList").innerHTML += card;
+
+clearStudent();
+}
+
+function clearStudent(){
+document.getElementById("sName").value="";
+document.getElementById("sDetail").value="";
+document.getElementById("sPhoto").value="";
+}
+</script>
+
+</body>
+</html>
